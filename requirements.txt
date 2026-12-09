@@ -1,0 +1,11 @@
+# Notebook execution
+ipykernel
+nbconvert
+
+# Data analysis, visualization, and modeling
+matplotlib
+numpy
+pandas
+plotly
+scikit-learn
+xgboost
