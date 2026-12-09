@@ -21,7 +21,7 @@ endif
 STAMP    := $(VENV)/.installed
 DATA_DIR ?= data
 OUT_DIR  ?= outputs
-NOTEBOOK := cs506-thyroid-cancer-prediction-project.ipynb
+NOTEBOOK := cs506-hypothyroidism-prediction-project.ipynb
 
 .DEFAULT_GOAL := all
 .NOTPARALLEL:
