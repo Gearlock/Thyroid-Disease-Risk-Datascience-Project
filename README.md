@@ -49,3 +49,45 @@ For validation, we plan to use 5-fold Stratified K-Fold cross-validation.
 We will evaluate performance using Precision, Recall, F1-Score, and ROC-AUC.  
 Accuracy will not be our primary metric because it can be misleading for imbalanced datasets.  
 We will also compare model performance across demographic groups such as gender and ethnicity. If the datasets are sufficiently compatible, we will train on one dataset and test on the other to evaluate generalization.
+
+## Results
+
+**Cross-Validation Results:** Logistic Regression and XGBoost were evaluated using 5-fold stratified cross-validation, preserving the original class distribution across folds given the significant class imbalance in the dataset. Both models demonstrated excellent discriminatory performance, achieving mean ROC-AUC scores of 0.992 ± 0.005 and 0.999 ± 0.001, respectively. The aggregated Out-Of-Fold (OOF) confusion matrices reveal an interesting trade-off between the two models. 
+
+Logistic Regression correctly identified 219 out of 220 positive cases, achieving a recall of 99.55%, but generated 102 false positives. XGBoost, on the other hand, substantially reduced the number of false positives to 14, at the expense of missing eight positive cases. Although Logistic Regression achieved higher sensitivity, XGBoost provided a considerably better balance between precision and recall. Furthermore, its lower standard deviation in ROC-AUC suggests more consistent performance across validation folds.
+
+<p align="center">
+  <img src="images/cv_results.png" width="800">
+</p>
+
+**Test Set Results:** Following cross-validation, both models were trained on the entire training dataset and evaluated on a held-out test set comprising 972 samples, of which 71 were positive cases. Both models maintained exceptional discriminatory performance, achieving ROC-AUC scores of 0.9964 for Logistic Regression and 0.9989 for XGBoost. Notably, both models achieved 100% recall, correctly identifying every positive case without generating any false negatives. However, XGBoost produced only 4 false positives compared to 39 for Logistic Regression, representing an approximately 90% reduction. This translated into substantially higher precision (94.67% vs. 64.55%) and F1-score (0.9726 vs. 0.7845). 
+
+The ability to maintain perfect recall while minimizing false positives is particularly desirable in a medical screening context, as it could reduce unnecessary follow-up examinations without overlooking positive cases. Overall, the test set results are consistent with the cross-validation findings and establish XGBoost as the best-performing model on the evaluated dataset. Nevertheless, validation on independent datasets from different hospitals and patient populations would be necessary to assess its real-world generalizability and clinical applicability.
+
+<p align="center">
+  <img src="images/test_results.png" width="800">
+</p>
+
+## Model interpretability
+
+Model interpretability is particularly important in healthcare applications, where achieving high predictive performance alone is not sufficient. Understanding which features drive a model's predictions allows us to assess whether its decision-making process aligns with established medical knowledge, identify potentially spurious correlations, and increase confidence in its predictions. To better understand how our models predict hypothyroidism, we analyzed the coefficients of Logistic Regression and the gain-based feature importances of XGBoost. Although these two approaches measure feature importance differently, they provide complementary insights into the behavior of the models.
+
+### Logistic Regression
+
+Logistic Regression offers the advantage of providing both the magnitude and direction of each feature's contribution. **Positive coefficients indicate an increase in the odds of hypothyroidism, while negative coefficients indicate a decrease, holding all other features constant.** More specifically, a one-unit increase in a feature multiplies the odds by the exponential of its corresponding coefficient. 
+
+**Example:** TSH has a coefficient of +4.31, meaning that a one-standard-deviation increase in TSH multiplies the predicted odds of hypothyroidism by approximately 74. This is consistent with the physiological response of the pituitary gland, which typically increases TSH production when thyroid hormone levels are insufficient. Conversely, TT4 (Total Thyroxine) has a coefficient of −2.12, meaning that a one-standard-deviation increase in TT4 multiplies the predicted odds by approximately 0.12, equivalent to an 88% reduction. This is also consistent with the fact that hypothyroidism is generally associated with insufficient thyroid hormone production.
+
+<p align="center">
+  <img src="images/interpretability_lr.png" width="600">
+</p>
+
+### XGBoost
+
+Unlike Logistic Regression, XGBoost measures feature importance using gain, which quantifies how much a feature contributes to reducing the model's loss when used to make splits across its decision trees. Although gain does not directly reveal the direction of a feature's relationship with the target variable, it provides insight into its relative predictive contribution. Interestingly, despite being fundamentally different algorithms trained independently, **both models identified the same four most important features in the exact same order: TSH, thyroxine treatment, thyroid surgery, and TT4.** Moreover, TSH alone accounted for approximately 80% of XGBoost's normalized gain-based feature importance.
+
+<p align="center">
+  <img src="images/interpretability_xgboost.png" width="600">
+</p>
+
+Another interesting finding is that demographic and physiological features such as age, sex, and pregnancy received relatively low importance scores in both models. Although these variables may be associated with thyroid disorders, their limited predictive contribution suggests that they provide relatively little additional discriminatory power when thyroid-specific measurements and medical history are already available. It is important to emphasize, however, that low feature importance does not necessarily imply clinical irrelevance, but rather a limited contribution to the predictions of these particular models within the evaluated dataset.
