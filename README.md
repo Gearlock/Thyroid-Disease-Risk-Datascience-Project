@@ -31,15 +31,11 @@ The second goal is to train the best model on data we imputed and preprocessed, 
 
 ## Data collection and sources
 
-We need to collect multiple datasets from different sources that contain features affecting thyroid disease risk. These different features will help us figure out how they affect thyroid disease risk. We plan on collecting data from Huggingface, Kaggle, and Github. We have found 3 different datasets totaling up to 38 different features and 242,000 rows approx. We are still trying to find more so the datasets are not exhaustive.
+The primary dataset used in this project was obtained from the UCI Machine Learning Repository, originally contributed by the Garvan Institute in Sydney, Australia.
 
-https://archive.ics.uci.edu/dataset/102/thyroid+disease 
+We selected the allhypo dataset because it contains thyroid function measurements, demographic information, medical history, and treatment information relevant to hypothyroidism prediction. Its predefined training and test sets also provide a consistent evaluation framework. [UCI Thyroid Disease repository](https://archive.ics.uci.edu/dataset/102/thyroid+disease)
 
-To view the dataset we'll be using for this project, download it from this link. Extract the zip file then look for allhypo.data and allhypo.test. The names file for allhypo describes the features in data and test.
-
-https://www.kaggle.com/datasets/yasserhessein/thyroid-disease-data-set/data
-
-This is a publicly available version of the dataset imputed using KNN with N = 5.
+The original files, allhypo.data and allhypo.test, are automatically downloaded using scripts/download_data.py. The accompanying allhypo.names file provides descriptions of the 29 input attributes and diagnostic categories.
 
 ## Data Cleaning
 
