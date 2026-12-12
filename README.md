@@ -31,11 +31,9 @@ The second goal is to train the best model on data we imputed and preprocessed, 
 
 ## Data collection and sources
 
-The primary dataset used in this project was obtained from the UCI Machine Learning Repository, originally contributed by the Garvan Institute in Sydney, Australia.
+The data used for this project was collected from UC Irvine Machine Learning Repository. It specifically comes from the Garavan Institute in Sydney, Australia. We looked at the allhypo dataset, that being allhypo.names, allhypo.data and allhypo.test. The .data and .test files were created specifically to be used as training and test sets, whereas .names describes the columns in the data and what can be in them. The link to the data can be found here: [UCI Thyroid Disease repository](https://archive.ics.uci.edu/dataset/102/thyroid+disease)
 
-We selected the allhypo dataset because it contains thyroid function measurements, demographic information, medical history, and treatment information relevant to hypothyroidism prediction. Its predefined training and test sets also provide a consistent evaluation framework. [UCI Thyroid Disease repository](https://archive.ics.uci.edu/dataset/102/thyroid+disease)
-
-The original files, allhypo.data and allhypo.test, are automatically downloaded using scripts/download_data.py. The accompanying allhypo.names file provides descriptions of the 29 input attributes and diagnostic categories.
+The original files, allhypo.data and allhypo.test, are automatically downloaded using scripts/download_data.py.
 
 ## Data Cleaning
 
