@@ -82,7 +82,7 @@ We separated patient identifiers from the diagnosis and converted the four origi
 
 After preprocessing, no missing numerical values remained, and all patient records were retained. The imputer did not reach its early stopping criterion within 10 iterations, but successfully filled the missing values. Preprocessing was fitted before cross-validation, meaning validation-fold observations influenced preprocessing parameters; this may make cross-validation estimates optimistic. The held-out test set was not used to fit these transformations.
 
-### Feature Selection
+## Feature Selection
 
 We removed `TBG` because it was entirely missing and excluded `TBG_measured` because it was constant. The target and patient identifier were also excluded from model inputs. Both models used the same **27 predictors: six numerical and 21 encoded categorical features**.
 
