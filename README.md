@@ -82,6 +82,15 @@ We separated patient identifiers from the diagnosis and converted the four origi
 
 After preprocessing, no missing numerical values remained, and all patient records were retained. The imputer did not reach its early stopping criterion within 10 iterations, but successfully filled the missing values. Preprocessing was fitted before cross-validation, meaning validation-fold observations influenced preprocessing parameters; this may make cross-validation estimates optimistic. The held-out test set was not used to fit these transformations.
 
+### Feature Selection
+
+We removed `TBG` because it was entirely missing and excluded `TBG_measured` because it was constant. The target and patient identifier were also excluded from model inputs. Both models used the same **27 predictors: six numerical and 21 encoded categorical features**.
+
+### Principal Component Analysis (PCA)
+
+We performed PCA on 28 standardized input features (including `TBG_measured`) to assess dimensionality reduction. The analysis showed that 22 components were required to explain at least 95% of the variance. PCA was used only for exploration; the final models retained the original 27 selected features to preserve interpretability.
+
+
 ## Model testing strategies
 
 We will reserve approximately 10% of the data as an unseen holdout test set.  
