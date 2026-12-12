@@ -102,6 +102,7 @@ We performed PCA on 28 standardized input features (including `TBG_measured`) to
 
 
 ## Model Training & Evaluation
+For both the allhypo.data and allhypo.test datasets there are 29 attributes and 1 target column, with “?” being read as NaN. Categorical columns are encoded with labelencoder. Numerical columns are clipped using 1.5 x IQR, this accounts for obvious entry errors and removes impact from outliers. Clipping with IQR was seen as acceptable by the team due to the notion that having levels higher or lower than 1.5 x IQR already indicate something significant without adding more by being outside of that range. The TBG column was dropped as this entire column was empty within the datasets. For areas where NaN was present an IterativeImputer was used, using a RandomForestRegressor with 100 trees, these imputed values are clipped by the training max and min. A StandardScaler was applied on the numerical columns.
 
 The data is split into 5 stratified folds for cross validation. Having the folds be stratified meant the data distribution within the folds was the same as the full dataset, this is important due to the large imbalance of classes within the dataset.
 
