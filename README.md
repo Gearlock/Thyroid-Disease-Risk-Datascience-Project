@@ -8,7 +8,7 @@
 
 ## Project Description
 
-This project primarily aims to find how data science and machine learning techniques can be applied to the medical domain to better understand and predict thyroid disease risk. The first objective is to analyze thyroid disease risk datasets to identify which patient attributes are most strongly associated with a disease and to understand how these relationships in the dataset vary across different demographic groups. The second objective is to compare data cleaned by our group against publicly available and cleaned data.
+This project primarily aims to find how data science and machine learning techniques can be applied to the medical domain to better understand and predict thyroid disease risk. The first objective is to analyze thyroid disease risk datasets to identify which patient attributes are most strongly associated with a disease and to understand how these relationships in the dataset vary across different demographic groups. The secoond objective is to develop feature interpretability and explain which feature is responsible for the modelling decisions. 
 
 ### Project Timeline
 
@@ -26,8 +26,7 @@ This project primarily aims to find how data science and machine learning techni
 
 ## Project Goals
 
-The first goal of our project is to predict the chance that an individual has a thyroid disease based on their biological data and external factors in their lives. This will be done by using the test and train datasets to see how close to the ground truth each model is. Using that to find which model generalizes best with unseen data. We'll predict a binary output, whether the disease is present or not. 
-The second goal is to train the best model on data we imputed and preprocessed, comparing its performance to a model trained on publicly available dataset that's been preprocessed and cleaned using other methods. We hope to test how good publicly available data is versus our own intuitions. The models will be compared using the model testing strategies listed below
+This project aims to explore how data science and machine learning techniques can be applied in the medical domain to better understand and predict hypothyroidism. The first objective is to identify which patient attributes, including demographic information, medical history, and thyroid function measurements, are most strongly associated with hypothyroidism. The second objective is to develop and compare machine learning models, specifically Logistic Regression and XGBoost, based on their predictive performance, generalizability, and feature interpretability. Through this analysis, we aim to understand the trade-offs between classification performance and model interpretability in a medical screening context.
 
 ## Data collection and sources
 
