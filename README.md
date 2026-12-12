@@ -85,6 +85,15 @@ We removed `TBG` because it was entirely missing and excluded `TBG_measured` bec
 We performed PCA on 28 standardized input features (including `TBG_measured`) to assess dimensionality reduction. The analysis showed that 22 components were required to explain at least 95% of the variance. PCA was used only for exploration; the final models retained the original 27 selected features to preserve interpretability.
 
 
+## Model Training & Evaluation
+
+The data is split into 5 stratified folds for cross validation. Having the folds be stratified meant the data distribution within the folds was the same as the full dataset, this is important due to the large imbalance of classes within the dataset.
+
+The models used were a logistic regressor and xgboost. Both were tested to see their performance on the classification task and feature interpretability task. The results of these are explained below along with visualisations. In summary accuracy was not our only metric to target and improve, due to the imbalance present in the dataset and high penalty for false negatives in medicine. We choose to keep both models because while xgboost performs better as a classifier the logistic regressor provides more valuable information in terms of feature interpretability. The logistic regressor allows us to see which factors impact a person’s chances of having or reducing hypothyroidism and by how much. Whereas xgboost would simply state that a person’s attribute would impact their chances of having hypothyroidism but not if it was a positive or negative impact towards the chances of having the condition.
+
+An attempt was made to apply a stacking model for classification and feature interpretability using a linear regressor, it would be fed the outputs from the logistic regressor and xgboost. This was dropped as no noticeable improvement was made on the classification versus using xgboost on its own and feature interpretability was never as useful as what was shown by logistic regression and supported by xgboost individually. The limited size of the dataset also made it difficult to justify most options for dealing with missing data besides either imputation or zero fill, zero fill would introduce noticeable bias, so imputation was done.
+
+
 ## Model testing strategies
 
 We will reserve approximately 10% of the data as an unseen holdout test set.  
