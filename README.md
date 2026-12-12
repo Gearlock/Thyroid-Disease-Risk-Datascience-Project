@@ -79,6 +79,19 @@ After preprocessing, no missing numerical values remained, and all patient recor
 
 We removed `TBG` because it was entirely missing and excluded `TBG_measured` because it was constant. The target and patient identifier were also excluded from model inputs. Both models used the same **27 predictors: six numerical and 21 encoded categorical features**.
 
+### Feature Categories
+
+| Category | Example features |
+|---|---|
+| Demographics | Age, sex |
+| Thyroid function measurements | TSH, T3, TT4, T4U, FTI |
+| Medical history | Thyroid surgery, goitre, tumor |
+| Treatment information | Thyroxine, lithium, antithyroid medication |
+| Measurement indicators | TSH_measured, T3_measured, TT4_measured |
+| Referral information | Referral source |
+
+These features provide information about thyroid function, patient characteristics, medical history, and treatment status, making them appropriate for hypothyroidism classification.
+
 ### Principal Component Analysis (PCA)
 
 We performed PCA on 28 standardized input features (including `TBG_measured`) to assess dimensionality reduction. The analysis showed that 22 components were required to explain at least 95% of the variance. PCA was used only for exploration; the final models retained the original 27 selected features to preserve interpretability.
