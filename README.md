@@ -41,6 +41,47 @@ https://www.kaggle.com/datasets/yasserhessein/thyroid-disease-data-set/data
 
 This is a publicly available version of the dataset imputed using KNN with N = 5.
 
+## Data Cleaning
+
+The original datasets contain 2,800 training and 972 test observations, each with 29 input attributes. We preserved the original train-test split and applied the following preprocessing steps.
+
+### Missing Values
+
+Missing entries (`?`) were converted to `NaN` when loading the data with pandas.
+
+| Feature | Missing training values | Percentage |
+| --- | ---: | ---: |
+| TBG | 2,800 | 100.00% |
+| T3 | 585 | 20.89% |
+| T4U | 297 | 10.61% |
+| FTI | 295 | 10.54% |
+| TSH | 284 | 10.14% |
+| TT4 | 184 | 6.57% |
+| Sex | 110 | 3.93% |
+| Age | 1 | 0.04% |
+
+We removed `TBG` because it was entirely missing. Other incomplete records were retained to avoid losing valuable observations in an already small and imbalanced dataset.
+
+### Categorical Encoding
+
+Categorical features were encoded using `LabelEncoder`. Missing values were assigned a separate `Missing` category.
+
+### Outlier Handling
+
+Numerical values outside the interval `[Q1 - 1.5 × IQR, Q3 + 1.5 × IQR]` were clipped to the corresponding boundary, using bounds calculated from the training set. This reduced the influence of extreme values without removing observations.
+
+### Numerical Imputation and Standardization
+
+We used `IterativeImputer` with a `RandomForestRegressor` (100 trees, minimum five samples per leaf, 10 imputation iterations, seed 42) to estimate missing numerical values using relationships between patient attributes. Imputed values were restricted to the minimum and maximum of the clipped training features.
+
+The six remaining numerical features (`age`, `TSH`, `T3`, `TT4`, `T4U`, and `FTI`) were standardized using `StandardScaler`, while categorical features were left unchanged. Both transformations were fitted on the training set and reused on the test set.
+
+### Target Transformation and Validation
+
+We separated patient identifiers from the diagnosis and converted the four original diagnostic categories into a binary target: negative cases were assigned `0`, and compensated, primary, and secondary hypothyroidism cases were assigned `1`. Patient identifiers were excluded from model inputs.
+
+After preprocessing, no missing numerical values remained, and all patient records were retained. The imputer did not reach its early stopping criterion within 10 iterations, but successfully filled the missing values. Preprocessing was fitted before cross-validation, meaning validation-fold observations influenced preprocessing parameters; this may make cross-validation estimates optimistic. The held-out test set was not used to fit these transformations.
+
 ## Model testing strategies
 
 We will reserve approximately 10% of the data as an unseen holdout test set.  
