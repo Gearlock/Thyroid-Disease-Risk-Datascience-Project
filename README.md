@@ -12,7 +12,7 @@ Video discussing our project: https://youtu.be/eC-2sPEtBK0
 
 ## Project Description
 
-This project primarily aims to find how data science and machine learning techniques can be applied to the medical domain to better understand and predict thyroid disease risk. The first objective is to analyze thyroid disease risk datasets to identify which patient attributes are most strongly associated with a disease and to understand how these relationships in the dataset vary across different demographic groups. The secoond objective is to develop feature interpretability and explain which feature is responsible for the modelling decisions. 
+This project primarily aims to find how data science and machine learning techniques can be applied to the medical domain to better understand and predict thyroid disease risk. The first objective is to analyze thyroid disease risk datasets to identify which patient attributes are most strongly associated with a disease and to understand how these relationships in the dataset vary across different demographic groups. The second objective is to develop feature interpretability and explain which feature is responsible for the modelling decisions. 
 
 ### Project Timeline
 
@@ -26,7 +26,7 @@ This project primarily aims to find how data science and machine learning techni
 | **November Check-In** | Present nearly finalized data processing, meaningful visualizations, at least 1–2 tested models, model performance results, and interpretations of the findings. |
 | **Nov. 23 – Dec. 2** | Improve the strongest models, perform holdout testing and possible cross-dataset validation, analyze feature importance, demographic differences, limitations, and failure cases. |
 | **Dec. 3 – Dec. 8** | Finalize the README/report, Makefile, reproducible pipeline, tests, GitHub workflow, figures, and results. Record the 10-minute final presentation. |
-| **Dec. 9** | Submit the completed GitHub repository, final report, and presentation. 
+| **Dec. 11** | Submit the completed GitHub repository, final report, and presentation. 
 
 ## Project Goals
 
@@ -109,15 +109,6 @@ The models used were a logistic regressor and xgboost. Both were tested to see t
 
 An attempt was made to apply a stacking model for classification and feature interpretability using a linear regressor, it would be fed the outputs from the logistic regressor and xgboost. This was dropped as no noticeable improvement was made on the classification versus using xgboost on its own and feature interpretability was never as useful as what was shown by logistic regression and supported by xgboost individually. The limited size of the dataset also made it difficult to justify most options for dealing with missing data besides either imputation or zero fill, zero fill would introduce noticeable bias, so imputation was done.
 
-
-## Model testing strategies
-
-We will reserve approximately 10% of the data as an unseen holdout test set.  
-Because the target is imbalanced, we will use stratified sampling to preserve class proportions.  
-For validation, we plan to use 5-fold Stratified K-Fold cross-validation.  
-We will evaluate performance using Precision, Recall, F1-Score, and ROC-AUC.  
-Accuracy will not be our primary metric because it can be misleading for imbalanced datasets.  
-We will also compare model performance across demographic groups such as gender and ethnicity. If the datasets are sufficiently compatible, we will train on one dataset and test on the other to evaluate generalization.
 
 ## Results
 
