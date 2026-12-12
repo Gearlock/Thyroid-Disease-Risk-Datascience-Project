@@ -82,7 +82,7 @@ We separated patient identifiers from the diagnosis and converted the four origi
 
 After preprocessing, no missing numerical values remained, and all patient records were retained. The imputer did not reach its early stopping criterion within 10 iterations, but successfully filled the missing values. Preprocessing was fitted before cross-validation, meaning validation-fold observations influenced preprocessing parameters; this may make cross-validation estimates optimistic. The held-out test set was not used to fit these transformations.
 
-## Feature Selection
+## Feature Selection or Feature Extraction
 
 We removed `TBG` because it was entirely missing and excluded `TBG_measured` because it was constant. The target and patient identifier were also excluded from model inputs. Both models used the same **27 predictors: six numerical and 21 encoded categorical features**.
 
@@ -141,3 +141,67 @@ Unlike Logistic Regression, XGBoost measures feature importance using gain, whic
 </p>
 
 Another interesting finding is that demographic and physiological features such as age, sex, and pregnancy received relatively low importance scores in both models. Although these variables may be associated with thyroid disorders, their limited predictive contribution suggests that they provide relatively little additional discriminatory power when thyroid-specific measurements and medical history are already available. It is important to emphasize, however, that low feature importance does not necessarily imply clinical irrelevance, but rather a limited contribution to the predictions of these particular models within the evaluated dataset.
+
+
+## GitHub Organization and Reproducibility
+
+The Makefile automates dependency installation, dataset collection, and notebook execution.
+
+### Repository Structure
+
+```text
+.
+├── README.md
+├── Makefile
+├── requirements.txt
+├── cs506-hypothyroidism-prediction-project.ipynb
+├── scripts/
+│   └── download_data.py
+├── images/
+├── data/                       # Downloaded UCI files
+│   ├── allhypo.data
+│   └── allhypo.test
+├── outputs/                    # Generated notebook and artifacts
+│   ├── thyroid-notebook.executed.ipynb
+│   ├── label_encoders.pkl
+│   ├── imputer.pkl
+│   └── scaler.pkl
+└── .venv/                      # Python virtual environment
+```
+
+The `data/`, `outputs/`, and `.venv/` directories are generated during execution.
+
+### Installation and Execution
+
+Requirements: Python 3.10+, GNU Make, and internet access for the initial setup. Dependencies are listed in `requirements.txt`, including NumPy, pandas, scikit-learn, XGBoost, Matplotlib, Plotly, ipykernel, and nbconvert.
+
+After cloning the repository, run the following command from its root:
+
+```bash
+make
+```
+
+This creates the virtual environment, installs dependencies, downloads the dataset, and executes the notebook. The executed notebook is saved to `outputs/thyroid-notebook.executed.ipynb`.
+
+| Command | Description |
+| --- | --- |
+| `make` / `make all` | Execute the full pipeline |
+| `make install` | Install Python dependencies |
+| `make data` | Download the training and test datasets |
+| `make run` | Set up and execute the notebook |
+| `make test` | Run unit tests (requires pytest and a test suite) |
+| `make clean` | Remove generated outputs and caches |
+| `make distclean` | Also remove downloaded data and virtual environment |
+| `make help` | Display available commands |
+
+### Data Collection and Reproducibility
+
+The `scripts/download_data.py` script downloads `allhypo.data` and `allhypo.test` directly from the [UCI Thyroid Disease repository](https://archive.ics.uci.edu/dataset/102/thyroid+disease), skipping existing non-empty files and checking that new downloads are not empty. The notebook defines column names explicitly.
+
+The default input and output directories can be changed using:
+
+```bash
+make run DATA_DIR=custom_data OUT_DIR=custom_outputs
+```
+
+We preserve the original UCI train-test split, use seed `42` for imputation and seed `12345` for five-fold stratified cross-validation and model training, and apply a classification threshold of `0.5`. The executed notebook and fitted preprocessing artifacts are saved in the output directory. Exact dependency versions are not pinned, so minor numerical differences may occur across environments.
