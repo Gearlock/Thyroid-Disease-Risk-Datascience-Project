@@ -6,6 +6,10 @@
 3. Alejo Paullier
 4. Shumail Inam
 
+## Video Presentation:
+
+Video discussing our project: https://youtu.be/eC-2sPEtBK0
+
 ## Project Description
 
 This project primarily aims to find how data science and machine learning techniques can be applied to the medical domain to better understand and predict thyroid disease risk. The first objective is to analyze thyroid disease risk datasets to identify which patient attributes are most strongly associated with a disease and to understand how these relationships in the dataset vary across different demographic groups. The secoond objective is to develop feature interpretability and explain which feature is responsible for the modelling decisions. 
